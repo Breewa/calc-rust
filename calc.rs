@@ -90,6 +90,7 @@ fn ler(a: &mut f64, simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, taman
       
         erro();
     }
+    if inicial {erro();}
     if menos {*a*=-1.0;}
 }
 
@@ -111,12 +112,14 @@ fn trocar(simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, tamanho: usize)
         {
             *simbolo='+';
             *i+=1;
+            continue;
         }
 
         if *simbolo == '+' && leitor[*i] == '-'
         {
             *simbolo='-';
             *i+=1;
+            continue;
         }
 
         if leitor[*i] >= '0' && leitor[*i] <= '9'
