@@ -3,6 +3,7 @@ fn main()
     let mut a: f64 = 0.0;
     let mut b: f64 = 0.0;
     let mut resultado: f64 = 0.0;
+    let mut local: u8 = 0;
     let mut i: usize = 0;
     let mut simbolo: char = '\0';
     let mut conta2 = false;
@@ -23,14 +24,14 @@ fn main()
 
     let leitor: Vec<char> = frase.chars().collect();
 
-    ler(&mut a, &mut simbolo, &leitor, &mut i, tamanho, &mut conta2);
-    trocar(&mut simbolo, &leitor, &mut i, tamanho);
-    ler(&mut b, &mut simbolo, &leitor, &mut i, tamanho, &mut conta2);
+    ler(&mut a, &mut simbolo, &mut local, &mut i, tamanho, &leitor, &mut conta2);
+    trocar(&mut simbolo, &leitor, &mut local, &mut i, tamanho);
+    ler(&mut b, &mut simbolo, &mut local,  &mut i, tamanho, &leitor, &mut conta2);
     terminar(a, b, &mut resultado, simbolo);
     println!("{resultado}");
 }
 
-fn ler(a: &mut f64, simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, tamanho: usize, conta2: &mut bool)
+fn ler(a: &mut f64, simbolo: &mut char, local: &mut u8, i: &mut usize, tamanho: usize, leitor: &Vec<char>, conta2: &mut bool)
 {
     let mut inicial = true;
     let mut menos = false;
@@ -41,7 +42,8 @@ fn ler(a: &mut f64, simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, taman
     {
         if *i == tamanho
         {
-            erro();
+            *local=1;
+            erro(leitor, local, i);
         }
 
         if inicial && !menos && leitor[*i] == '-'
@@ -87,20 +89,22 @@ fn ler(a: &mut f64, simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, taman
             *i+=1;
             continue;
         }
-      
-        erro();
+        
+        *local=2;
+        erro(leitor, local, i);
     }
-    if inicial {erro();}
+    if inicial {*local=3; erro(leitor, local, i);}
     if menos {*a*=-1.0;}
 }
 
-fn trocar(simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, tamanho: usize)
+fn trocar(simbolo: &mut char, leitor: &Vec<char>, local: &mut u8, i: &mut usize, tamanho: usize)
 {
     loop
     {
         if *i >= tamanho
         {
-            erro();
+            *local=1;
+            erro(leitor, local, i);
         }
 
         if *simbolo == '/' || *simbolo == '*'
@@ -126,8 +130,9 @@ fn trocar(simbolo: &mut char, leitor: &Vec<char>, i: &mut usize, tamanho: usize)
         {
             return;
         }
-
-        erro();
+    
+        *local=2;
+        erro(leitor, local, i);
     }
 }
 
@@ -161,8 +166,30 @@ fn help() -> !
     std::process::exit(0);
 }
 
-fn erro() -> !
+fn erro(leitor: &Vec<char>, local: &mut u8, i: &mut usize) -> !
 {
-    println!("Error, invalid");
+    if *local == 1
+    {
+        println!("Error, calculation not terminated insuficient characters given");
+        println!("Type 'calc --help' for information of how to use this program");
+    }
+
+    if *local == 2
+    {
+        println!("Error, invalid character found '{}'", leitor[*i]);
+    }
+
+    if *local == 3
+    {
+        println!("Error, last value not set\nType 'calc --help' for information of how to use this program");
+    }
+
+    std::process::exit(1);
+}
+
+fn _fim() -> !
+{
+    //esta função está aqui majoritariamente para terminar o programa em locais expecificos para fins de debug :)
+
     std::process::exit(1);
 }
