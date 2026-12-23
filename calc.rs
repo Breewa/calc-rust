@@ -180,10 +180,3 @@ fn erro(leitor: &Vec<char>, local: &mut u8, i: &mut usize) -> !
 
     std::process::exit(1);
 }
-
-fn _fim() -> !
-{
-    //esta função está aqui majoritariamente para terminar o programa em locais expecificos para fins de debug :)
-
-    std::process::exit(1);
-}
