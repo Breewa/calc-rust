@@ -40,12 +40,6 @@ fn ler(a: &mut f64, simbolo: &mut char, local: &mut u8, i: &mut usize, tamanho: 
 
     while *i < tamanho
     {
-        if *i == tamanho
-        {
-            *local=1;
-            erro(leitor, local, i);
-        }
-
         if inicial && !menos && leitor[*i] == '-'
         {
             menos=true;
