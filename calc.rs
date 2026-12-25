@@ -9,13 +9,6 @@ fn main()
     let mut conta2 = false;
 
     let frase: String = std::env::args().skip(1).collect();
-    let tamanho: usize = frase.len();
-
-    if tamanho == 0
-    {
-        println!("type 'calc --help' for information of how to use this program");
-        std::process::exit(1);
-    }
 
     if frase == "--help"
     {
@@ -23,6 +16,13 @@ fn main()
     }
 
     let leitor: Vec<char> = frase.chars().collect();
+    let tamanho: usize = leitor.len();
+
+    if tamanho == 0
+    {
+        println!("type 'calc --help' for information of how to use this program");
+        std::process::exit(1);
+    }
 
     ler(&mut a, &mut simbolo, &mut local, &mut i, tamanho, &leitor, &mut conta2);
     trocar(&mut simbolo, &leitor, &mut local, &mut i, tamanho);
@@ -40,6 +40,7 @@ fn ler(a: &mut f64, simbolo: &mut char, local: &mut u8, i: &mut usize, tamanho: 
 
     while *i < tamanho
     {
+
         if inicial && !menos && leitor[*i] == '-'
         {
             menos=true;
@@ -177,6 +178,13 @@ fn erro(leitor: &Vec<char>, local: &mut u8, i: &mut usize) -> !
     {
         println!("Error, last value not set\nType 'calc --help' for information of how to use this program");
     }
+
+    std::process::exit(1);
+}
+
+fn _fim() -> !
+{
+    //esta função está aqui majoritariamente para terminar o programa em locais expecificos para fins de debug :)
 
     std::process::exit(1);
 }
