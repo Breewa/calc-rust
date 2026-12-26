@@ -186,7 +186,7 @@ fn tipos(frase: &String)
     if frase == "U64" {println!("{}", u64::MAX); fim();}
     if frase == "U128" {println!("{}", u128::MAX); fim();}
 
-    if frase == "F32" {println!("{}", f32::MAX);}
+    if frase == "F32" {println!("{}", f32::MAX); fim();}
     if frase == "F64" {println!("{}", f64::MAX); fim();}
 
     if frase == "ISIZE" {println!("{}", isize::MAX); fim();}
