@@ -33,6 +33,7 @@ fn main()
 
 fn ler(a: &mut f64, simbolo: &mut char, local: &mut u8, i: &mut usize, tamanho: usize, leitor: &Vec<char>, conta2: &mut bool)
 {
+    let mut ativo = false;
     let mut inicial = true;
     let mut menos = false;
     let mut ponto = false;
@@ -43,6 +44,7 @@ fn ler(a: &mut f64, simbolo: &mut char, local: &mut u8, i: &mut usize, tamanho: 
 
         if inicial && !menos && leitor[*i] == '-'
         {
+            ativo=true;
             menos=true;
             *i+=1;
             continue;
@@ -84,7 +86,12 @@ fn ler(a: &mut f64, simbolo: &mut char, local: &mut u8, i: &mut usize, tamanho: 
             *i+=1;
             continue;
         }
-        
+
+        if !*conta2 && !ativo && (leitor[*i] >= 'a' && leitor[*i] <= 'z' || leitor[*i] >= 'A' && leitor[*i] <= 'Z')
+        {
+            ler2(leitor, i, tamanho, local);
+        }
+
         *local=2;
         erro(leitor, local, i);
     }
@@ -144,6 +151,51 @@ fn conta(a: &mut f64, leitor: &Vec<char>, i: &mut usize, valor: &mut f64, ponto:
     }
 }
 
+fn ler2(leitor: &Vec<char>, i: &mut usize, tamanho: usize, local: &mut u8)
+{
+    let mut frase = String::new();
+    let mut voltas: usize = 0;
+
+    if tamanho > 5
+    {
+        *local = 4;
+        erro(leitor, local, i);
+    }
+
+    while *i < tamanho && voltas < 5
+    {
+        frase.push(leitor[*i]);
+        *i+=1;
+        voltas+=1;
+    }
+    frase = frase.to_uppercase();
+    tipos(&frase);
+}
+
+fn tipos(frase: &String)
+{
+    if frase == "I8" {println!("{}", i8::MAX); fim();}
+    if frase == "I16" {println!("{}", i16::MAX); fim();}
+    if frase == "I32" {println!("{}", i32::MAX); fim();}
+    if frase == "I64" {println!("{}", i64::MAX); fim();}
+    if frase == "I128" {println!("{}", i128::MAX); fim();}
+
+    if frase == "U8" {println!("{}", u8::MAX); fim();}
+    if frase == "U16" {println!("{}", u16::MAX); fim();}
+    if frase == "U32" {println!("{}", u32::MAX); fim();}
+    if frase == "U64" {println!("{}", u64::MAX); fim();}
+    if frase == "U128" {println!("{}", u128::MAX); fim();}
+
+    if frase == "F32" {println!("{}", f32::MAX);}
+    if frase == "F64" {println!("{}", f64::MAX); fim();}
+
+    if frase == "ISIZE" {println!("{}", isize::MAX); fim();}
+    if frase == "USIZE" {println!("{}", usize::MAX); fim();}
+    
+    println!("Error, invalid type");
+    std::process::exit(1);
+}
+
 fn terminar(a: f64, b: f64, resultado: &mut f64, simbolo: char) -> f64
 {
     if simbolo == '+' {*resultado = a + b;}
@@ -179,12 +231,17 @@ fn erro(leitor: &Vec<char>, local: &mut u8, i: &mut usize) -> !
         println!("Error, last value not set\nType 'calc --help' for information of how to use this program");
     }
 
+    if *local == 4
+    {
+        println!("Error, invalid type");
+    }
+
     std::process::exit(1);
 }
 
-fn _fim() -> !
+fn fim() -> !
 {
     //esta função está aqui majoritariamente para terminar o programa em locais expecificos para fins de debug :)
 
-    std::process::exit(1);
+    std::process::exit(0);
 }
